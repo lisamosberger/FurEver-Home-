@@ -1,4 +1,4 @@
-package com.shelter.furever_home;
+package com.shelter.furever_home.controller;
 
 
 import com.shelter.furever_home.repository.AnimalRepository;
