@@ -1,0 +1,17 @@
+services:
+  db:
+    image: mysql:26.10.0
+    container_name: shelter-db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MYSQL_DATABASE: shelterdb
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "3306:3306"
+    volumes:
+      - shelter-data:/var/lib/mysql
+
+volumes:
+  shelter-data:
