@@ -11,5 +11,5 @@ public interface AnimalRepository extends JpaRepository<Animal, Long> {
     List<Animal> findBySpecies(Species species);
 
 
-
+    List<Animal> id(Integer id);
 }
