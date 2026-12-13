@@ -1,6 +1,10 @@
 package com.shelter.furever_home.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.DecimalMin;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 
 import java.math.BigDecimal;
 
@@ -12,18 +16,22 @@ public class Animal {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
+    @NotBlank(message = "Name is required")
     @Column(nullable = false)
     private String name;
 
+    @NotNull(message = "species is required")
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private Species species;
 
+    @Min(value = 0, message = "Age needs to be older than 0")
     private int age;
     private String color;
     private boolean isChipped;
     private boolean neutered;
 
+    @DecimalMin(value = "0.0", message = "Price can not be in minus")
     @Column(precision = 10, scale = 2)
     private BigDecimal price;
 
@@ -35,6 +43,7 @@ public class Animal {
     public Animal(){
 
     }
+
 
     public Integer getId() {
         return id;

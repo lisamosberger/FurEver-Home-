@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FurEver Home – Add Animal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="container py-4" style="max-width: 600px;">
+    <h1 class="mb-4">Add Animal</h1>
+
+    <form th:action="@{/animals}" th:object="${animal}" method="post">
+
+        <div class="mb-3">
+            <label class="form-label" for="name">Name</label>
+            <input class="form-control" type="text" id="name" th:field="*{name}">
+            <div class="text-danger" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label" for="species">Species</label>
+            <select class="form-select" id="species" th:field="*{species}">
+                <option value="">-- choose --</option>
+                <option th:each="s : ${speciesList}" th:value="${s}" th:text="${s}"></option>
+            </select>
+            <div class="text-danger" th:if="${#fields.hasErrors('species')}" th:errors="*{species}"></div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label" for="age">Age (years)</label>
+            <input class="form-control" type="number" id="age" th:field="*{age}">
+            <div class="text-danger" th:if="${#fields.hasErrors('age')}" th:errors="*{age}"></div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label" for="color">Color</label>
+            <input class="form-control" type="text" id="color" th:field="*{color}">
+        </div>
+
+        <div class="form-check mb-2">
+            <input class="form-check-input" type="checkbox" id="chipped" th:field="*{chipped}">
+            <label class="form-check-label" for="chipped">Microchipped</label>
+        </div>
+
+        <div class="form-check mb-3">
+            <input class="form-check-input" type="checkbox" id="neutered" th:field="*{neutered}">
+            <label class="form-check-label" for="neutered">Neutered</label>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label" for="price">Price (€)</label>
+            <input class="form-control" type="number" step="0.01" id="price" th:field="*{price}">
+            <div class="text-danger" th:if="${#fields.hasErrors('price')}" th:errors="*{price}"></div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label" for="description">Description</label>
+            <textarea class="form-control" id="description" rows="3" th:field="*{description}"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Save</button>
+        <a th:href="@{/animals}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+</body>
+</html>
