@@ -24,7 +24,7 @@ public class SecurityConfig {
                         .requestMatchers("/animals/new", "/animals/*/delete").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.POST, "/animals").hasRole("ADMIN")
                         .anyRequest().permitAll())
-                .formLogin(Customizer.withDefaults())
+                .formLogin(form -> form.defaultSuccessUrl("/animals", true))
                 .logout(Customizer.withDefaults());
         return http.build();
     }
